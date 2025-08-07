@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cool Moto - Invoice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to right, #4B0082, #8A2BE2);
+      color: #fff;
+      margin: 0;
+    }
+
+    header, footer {
+      background-color: #300060;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      background-color: #5e0dad;
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #3d0072;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffccff;
+    }
+
+    .invoice-box {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .btn-home {
+      display: block;
+      margin: 30px auto 0;
+      background-color: #ffd700;
+      color: #000;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .btn-home:hover {
+      background-color: #ff9900;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cool Moto</h1>
+    <marquee>Terima kasih telah bertransaksi di Cool Moto!</marquee>
+  </header>
+
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="invoice.html">Invoice</a>
+    <a href="kontak.html">Kontak Kami</a>
+    <a href="tentang kami.html">Tentang Kami</a>
+  </nav>
+
+  <main>
+    <h2>Invoice Transaksi</h2>
+    <div class="invoice-box">
+      <p><strong>Nama Pelanggan:</strong> <span id="namaPelanggan"></span></p>
+      <p><strong>Produk:</strong> <span id="produk"></span></p>
+      <p><strong>Jumlah:</strong> <span id="jumlah"></span></p>
+      <p><strong>Total Harga:</strong> <span id="total"></span></p>
+    </div>
+    <a href="index.html" class="btn-home">Kembali ke Beranda</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cool Moto</p>
+  </footer>
+
+  <script>
+    function getParameterByName(name) {
+      const url = window.location.href;
+      name = name.replace(/[\[\]]/g, "\\$&");
+      const regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+      if (!results) return null;
+      if (!results[2]) return '';
+      return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
+    const nama = getParameterByName("nama");
+    const produk = getParameterByName("produk");
+    const jumlah = parseInt(getParameterByName("jumlah"));
+    let harga = 0;
+
+    if (produk === "Oli Mesin") harga = 50000;
+    else if (produk === "Tune Up") harga = 200000;
+    else if (produk === "Ban") harga = 150000;
+
+    document.getElementById("namaPelanggan").textContent = nama;
+    document.getElementById("produk").textContent = produk;
+    document.getElementById("jumlah").textContent = jumlah;
+    document.getElementById("total").textContent = "Rp" + (harga * jumlah).toLocaleString("id-ID");
+  </script>
+
+</body>
+</html>

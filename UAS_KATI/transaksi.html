@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cool Moto - Transaksi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to right, #4B0082, #8A2BE2);
+      color: #fff;
+      margin: 0;
+    }
+
+    header, footer {
+      background-color: #300060;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      background-color: #5e0dad;
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #3d0072;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      color: #ffccff;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #ffd700;
+      color: #000;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #ff9900;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cool Moto</h1>
+    <marquee>Silakan isi form transaksi di bawah ini.</marquee>
+  </header>
+
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="invoice.html">Invoice</a>
+    <a href="kontak.html">Kontak Kami</a>
+    <a href="tentang kami.html">Tentang Kami</a>
+  </nav>
+
+  <main>
+    <h2>Form Transaksi</h2>
+    <form id="formTransaksi" action="invoice.html" method="get" onsubmit="return validasiForm()">
+      <label for="nama">Nama Pelanggan:</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="produk">Pilih Produk:</label>
+      <select id="produk" name="produk" required>
+        <option value="">-- Pilih Produk --</option>
+        <option value="Oli Mesin">Oli Mesin - Rp50.000</option>
+        <option value="Tune Up">Tune Up - Rp200.000</option>
+        <option value="Ban">Ban Motor - Rp150.000</option>
+      </select>
+
+      <label for="jumlah">Jumlah:</label>
+      <input type="number" id="jumlah" name="jumlah" min="1" required>
+
+      <button type="submit">Checkout!</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cool Moto</p>
+  </footer>
+
+  <script>
+    function validasiForm() {
+      const nama = document.getElementById("nama").value.trim();
+      const produk = document.getElementById("produk").value;
+      const jumlah = document.getElementById("jumlah").value;
+
+      if (!nama || !produk || jumlah <= 0) {
+        alert("Harap lengkapi semua data dengan benar.");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+
+</body>
+</html>
